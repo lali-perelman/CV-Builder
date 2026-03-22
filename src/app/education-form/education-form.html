@@ -1,84 +1,4 @@
-<!-- <div class="container">
-  <h2>פרטי השכלה</h2>
-  
-  <form [formGroup]="educationForm" (ngSubmit)="onSubmit()">
-    <div formArrayName="educationItems">
-      @for (item of educationItems.controls; track $index; let i = $index) {
-        <div [formGroupName]="i" class="education-block">
-          <h3>education #{{i + 1}}</h3>
 
-          <div class="form-row">
-            <div class="form-group">
-              <label> Educational institution</label>
-              <input formControlName="institution"> 
-            </div>
-            <div class="form-group">
-              <label> Degree type</label>
-              <select formControlName="degree">
-                <option value="תעודה">documentary</option>
-                <option value="תואר ראשון">Bachelor's Degree</option>
-                <option value="תואר שני">Master's Degree</option>
-                <option value="דוקטורט">Doctoral Degree</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="form-row">
-            <div class="form-group">
-              <label> Field of study</label>
-              <input formControlName="field"> 
-            </div>
-            <div class="form-group">
-              <label> Average </label>
-              <input type="number" formControlName="average">
-            </div>
-          </div>
-
-          <div class="form-row">
-            <div class="form-group">
-              <label>StartDate</label>
-              <input type="date" formControlName="startDate">
-            </div>
-            <div class="form-group">
-              <label>Status</label>
-              <select formControlName="status">
-                <option value="סיימתי">I finished.</option>
-                <option value="לומדת כרגע">I am currently studying.</option>
-              </select>
-            </div>
-            @if (item.get('status')?.value !== 'לומדת כרגע') {
-              <div class="form-group">
-                <label>EndDate</label>
-                <input type="date" formControlName="endDate"> 
-              </div>
-            }
-          </div>
-
-          <div class="form-group">
-            <label> Description </label>
-            <textarea formControlName="description" rows="3"></textarea>
-          </div>
-
-          <div class="courses-container" formArrayName="courses">
-            <label> Courses </label>
-            @for (course of getCourses(i).controls; track $index; let j = $index) {
-              <div class="course-item">
-                <input [formControlName]="j" placeholder="name of course " style="flex:1">
-                <button type="button" class="btn-delete" (click)="removeCourse(i, j)">delete</button>
-              </div>
-            }
-            <button type="button" class="btn-add" (click)="addCourse(i)">+ add course </button>
-          </div>
-
-          <button type="button" class="btn-delete" (click)="removeEducationItem(i)" [disabled]="educationItems.length === 1">delete education item</button> 
-        </div>
-      }
-    </div>
-
-    <button type="button" class="btn-add" (click)="addEducationItem()">+ add education item</button>
-    <button type="submit" class="btn-submit" [disabled]="educationForm.invalid">save and display resume</button> 
-  </form>
-</div> -->
 <div class="container">
   <h2>פרטי השכלה</h2>
   
@@ -88,7 +8,6 @@
         <div [formGroupName]="i" class="education-block">
           <h3>education #{{i + 1}}</h3>
 
-          <!-- Institution + Degree -->
           <div class="form-row">
             <div class="form-group">
               <label> Educational institution</label>
@@ -112,7 +31,6 @@
             </div>
           </div>
 
-          <!-- Field + Average -->
           <div class="form-row">
             <div class="form-group">
               <label> Field of study</label>
@@ -141,7 +59,6 @@
             </div>
           </div>
 
-          <!-- Dates + Status -->
           <div class="form-row">
             <div class="form-group">
               <label>StartDate</label>
@@ -170,14 +87,12 @@
             }
           </div>
 
-          <!-- Date validation error -->
           @if (item.errors?.['dateError']) {
             <small class="error">
               End date must be after start date
             </small>
           }
 
-          <!-- Description -->
           <div class="form-group">
             <label> Description </label>
             <textarea formControlName="description" rows="3"></textarea>
@@ -186,7 +101,6 @@
             }
           </div>
 
-          <!-- Courses -->
           <div class="courses-container" formArrayName="courses">
             <label> Courses </label>
 
