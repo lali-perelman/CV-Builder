@@ -1,16 +1,10 @@
-// education-form.component.ts
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, FormArray, Validators, AbstractControl, ValidationErrors } from '@angular/forms';
 import { CvService } from '../cv.servise';
 import { Router } from '@angular/router';
 
-/**
- * בחרתי להשתמש ב-Reactive Forms עבור טופס ההשכלה מהסיבות הבאות:
- * 1. הטופס דינאמי ודורש הוספה/הסרה של פריטים (FormArray).
- * 2. נדרשת ולידציה מורכבת התלויה בערכים של שדות אחרים (למשל תאריך סיום שתלוי בסטטוס).
- * 3. שליטה מלאה על מצב הטופס מה-TS.
- */
+//השתמשתי פה בטופס //Reactive Forms//  כיוון שהטופס הזה הוא בעל קינון ולדציה מורכבת ושימוש במערך דינמי של קורסים והשכלה
 @Component({
   selector: 'app-education-form',
   standalone: true,
@@ -25,16 +19,15 @@ export class EducationForm implements OnInit {
 
   ngOnInit(): void {
     this.educationForm = this.fb.group({
-      educationItems: this.fb.array([], [Validators.required]) // לפחות פריט אחד חובה [cite: 65]
+      educationItems: this.fb.array([], [Validators.required]) 
     });
-    this.addEducationItem(); // הוספת פריט ראשון כברירת מחדל
+    this.addEducationItem();
   }
 
   get educationItems() {
     return this.educationForm.get('educationItems') as FormArray;
   }
 
-  // יצירת פריט השכלה חדש
   createEducationItem(): FormGroup {
     const group = this.fb.group({
       institution: ['', Validators.required],
@@ -43,13 +36,12 @@ export class EducationForm implements OnInit {
       startDate: ['', Validators.required],
       endDate: [''],
       status: ['סיימתי', Validators.required],
-      average: [null, [Validators.required, Validators.min(0), Validators.max(100)]], // [cite: 69]
+      average: [null, [Validators.required, Validators.min(0), Validators.max(100)]],
       isExcellence: [false],
       description: ['', Validators.required],
-      courses: this.fb.array([], [Validators.required]) // לפחות קורס אחד חובה [cite: 66]
+      courses: this.fb.array([], [Validators.required]) 
     }, { validators: this.dateComparisonValidator });
 
-    // האזנה לשינוי סטטוס לעדכון ולידציית תאריך סיום 
     group.get('status')?.valueChanges.subscribe(status => {
       const endDateControl = group.get('endDate');
       if (status === 'לומדת כרגע') {
@@ -63,7 +55,6 @@ export class EducationForm implements OnInit {
     return group;
   }
 
-  // ולידציה מותאמת אישית: תאריך סיום מאוחר מתאריך התחלה [cite: 70]
   dateComparisonValidator(control: AbstractControl): ValidationErrors | null {
     const start = control.get('startDate')?.value;
     const end = control.get('endDate')?.value;
@@ -74,18 +65,16 @@ export class EducationForm implements OnInit {
     return null;
   }
 
-  // ניהול פריטי השכלה
   addEducationItem() {
     const newItem = this.createEducationItem();
     this.educationItems.push(newItem);
-    this.addCourse(this.educationItems.length - 1); // הוספת קורס ראשון אוטומטית
+    this.addCourse(this.educationItems.length - 1); 
   }
 
   removeEducationItem(index: number) {
     this.educationItems.removeAt(index);
   }
 
-  // ניהול קורסים דינאמיים בתוך פריט השכלה [cite: 64]
   getCourses(itemIndex: number) {
     return this.educationItems.at(itemIndex).get('courses') as FormArray;
   }

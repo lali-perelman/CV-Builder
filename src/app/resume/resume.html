@@ -1,6 +1,5 @@
 <div class="cv-container" *ngIf="cvData">
 
-  <!-- פרטים אישיים -->
   <div class="section">
     <h1>{{ cvData.personalDetails.fullName }}</h1>
     <p><strong>אימייל:</strong> {{ cvData.personalDetails.email }}</p>
@@ -8,7 +7,6 @@
     <p class="summary">{{ cvData.personalDetails.summary }}</p>
   </div>
 
-  <!-- השכלה -->
   <div class="section" *ngIf="cvData.education.length > 0">
     <h2>השכלה</h2>
 
