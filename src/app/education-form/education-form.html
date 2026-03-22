@@ -1,4 +1,4 @@
-<div class="container">
+<!-- <div class="container">
   <h2>פרטי השכלה</h2>
   
   <form [formGroup]="educationForm" (ngSubmit)="onSubmit()">
@@ -77,5 +77,148 @@
 
     <button type="button" class="btn-add" (click)="addEducationItem()">+ add education item</button>
     <button type="submit" class="btn-submit" [disabled]="educationForm.invalid">save and display resume</button> 
+  </form>
+</div> -->
+<div class="container">
+  <h2>פרטי השכלה</h2>
+  
+  <form [formGroup]="educationForm" (ngSubmit)="onSubmit()">
+    <div formArrayName="educationItems">
+      @for (item of educationItems.controls; track $index; let i = $index) {
+        <div [formGroupName]="i" class="education-block">
+          <h3>education #{{i + 1}}</h3>
+
+          <!-- Institution + Degree -->
+          <div class="form-row">
+            <div class="form-group">
+              <label> Educational institution</label>
+              <input formControlName="institution"> 
+              @if (item.get('institution')?.touched && item.get('institution')?.invalid) {
+                <small class="error">Required field</small>
+              }
+            </div>
+
+            <div class="form-group">
+              <label> Degree type</label>
+              <select formControlName="degree">
+                <option value="תעודה">documentary</option>
+                <option value="תואר ראשון">Bachelor's Degree</option>
+                <option value="תואר שני">Master's Degree</option>
+                <option value="דוקטורט">Doctoral Degree</option>
+              </select>
+              @if (item.get('degree')?.touched && item.get('degree')?.invalid) {
+                <small class="error">Required field</small>
+              }
+            </div>
+          </div>
+
+          <!-- Field + Average -->
+          <div class="form-row">
+            <div class="form-group">
+              <label> Field of study</label>
+              <input formControlName="field"> 
+              @if (item.get('field')?.touched && item.get('field')?.invalid) {
+                <small class="error">Required field</small>
+              }
+            </div>
+
+            <div class="form-group">
+              <label> Average </label>
+              <input type="number" formControlName="average">
+              @if (item.get('average')?.touched && item.get('average')?.errors) {
+                <small class="error">
+                  @if (item.get('average')?.errors?.['required']) {
+                    Required
+                  }
+                  @if (item.get('average')?.errors?.['min']) {
+                    Minimum 0
+                  }
+                  @if (item.get('average')?.errors?.['max']) {
+                    Maximum 100
+                  }
+                </small>
+              }
+            </div>
+          </div>
+
+          <!-- Dates + Status -->
+          <div class="form-row">
+            <div class="form-group">
+              <label>StartDate</label>
+              <input type="date" formControlName="startDate">
+              @if (item.get('startDate')?.touched && item.get('startDate')?.invalid) {
+                <small class="error">Required</small>
+              }
+            </div>
+
+            <div class="form-group">
+              <label>Status</label>
+              <select formControlName="status">
+                <option value="סיימתי">I finished.</option>
+                <option value="לומדת כרגע">I am currently studying.</option>
+              </select>
+            </div>
+
+            @if (item.get('status')?.value !== 'לומדת כרגע') {
+              <div class="form-group">
+                <label>EndDate</label>
+                <input type="date" formControlName="endDate"> 
+                @if (item.get('endDate')?.touched && item.get('endDate')?.invalid) {
+                  <small class="error">Required</small>
+                }
+              </div>
+            }
+          </div>
+
+          <!-- Date validation error -->
+          @if (item.errors?.['dateError']) {
+            <small class="error">
+              End date must be after start date
+            </small>
+          }
+
+          <!-- Description -->
+          <div class="form-group">
+            <label> Description </label>
+            <textarea formControlName="description" rows="3"></textarea>
+            @if (item.get('description')?.touched && item.get('description')?.invalid) {
+              <small class="error">Required field</small>
+            }
+          </div>
+
+          <!-- Courses -->
+          <div class="courses-container" formArrayName="courses">
+            <label> Courses </label>
+
+            @if (getCourses(i).invalid && getCourses(i).touched) {
+              <small class="error">At least one course is required</small>
+            }
+
+            @for (course of getCourses(i).controls; track $index; let j = $index) {
+              <div class="course-item">
+                <input [formControlName]="j" placeholder="name of course " style="flex:1">
+
+                @if (course.touched && course.invalid) {
+                  <small class="error">Required</small>
+                }
+
+                <button type="button" class="btn-delete" (click)="removeCourse(i, j)">delete</button>
+              </div>
+            }
+
+            <button type="button" class="btn-add" (click)="addCourse(i)">+ add course </button>
+          </div>
+
+          <button type="button" class="btn-delete" (click)="removeEducationItem(i)" [disabled]="educationItems.length === 1">
+            delete education item
+          </button> 
+        </div>
+      }
+    </div>
+
+    <button type="button" class="btn-add" (click)="addEducationItem()">+ add education item</button>
+    <button type="submit" class="btn-submit" [disabled]="educationForm.invalid">
+      save and display resume
+    </button> 
   </form>
 </div>
