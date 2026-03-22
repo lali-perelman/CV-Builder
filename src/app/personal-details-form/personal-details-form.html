@@ -1,0 +1,52 @@
+<div class="container">
+    <h2>Personal Details</h2>
+
+    <form #personalForm="ngForm" (ngSubmit)="onSubmit(personalForm)">
+
+        <div class="form-group">
+            <label for="fullName">Full Name:</label>
+            <input type="text" id="fullName" name="fullName" [(ngModel)]="details.fullName" required
+                #fullName="ngModel">
+            @if(fullName.errors && fullName.touched){
+            <div class="error">
+                Full Name is required.
+            </div>}
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" [(ngModel)]="details.email" required email #email="ngModel">
+            @if(email.errors && email.touched){
+            @if (email.errors['required']){
+            <div class="error">
+                Email is required.
+            </div>}
+            @if (email.errors['email']){
+            <div class="error">
+                Please enter a valid email address.
+            </div>}
+            }
+        </div>
+
+        <div class="form-group">
+            <label for="phone">Phone:</label>
+            <input type="text" id="phone" name="phone" [(ngModel)]="details.phone" required pattern="^[0-9]*$"
+                #phone="ngModel">
+            @if(phone.errors && phone.touched){
+            <div class="error">
+                Please enter a valid phone number.
+            </div>}
+        </div>
+
+        <div class="form-group">
+            <label for="summary">Short Summary:</label>
+            <textarea id="summary" name="summary" [(ngModel)]="details.summary" required #summary="ngModel"></textarea>
+            @if(summary.errors && summary.touched){
+            <div class="error">
+                Summary is required.
+            </div>}
+        </div>
+
+        <button type="submit" [disabled]="personalForm.invalid">save and continue</button>
+    </form>
+</div>

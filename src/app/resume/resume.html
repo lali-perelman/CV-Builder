@@ -1,0 +1,27 @@
+<div class="cv-container" *ngIf="cvData">
+
+  <!-- פרטים אישיים -->
+  <div class="section">
+    <h1>{{ cvData.personalDetails.fullName }}</h1>
+    <p><strong>אימייל:</strong> {{ cvData.personalDetails.email }}</p>
+    <p><strong>טלפון:</strong> {{ cvData.personalDetails.phone }}</p>
+    <p class="summary">{{ cvData.personalDetails.summary }}</p>
+  </div>
+
+  <!-- השכלה -->
+  <div class="section" *ngIf="cvData.education.length > 0">
+    <h2>השכלה</h2>
+
+    <div class="education-item" *ngFor="let edu of cvData.education">
+      <h3>{{ edu.institution || 'מוסד לימודים' }}</h3>
+      <p><strong>תואר:</strong> {{ edu.degree }}</p>
+      <p><strong>ציון:</strong> {{ edu.average }}</p>
+      <p>
+        <strong>תאריכים:</strong>
+        {{ edu.startDate }} - {{ edu.endDate }}
+      </p>
+    </div>
+
+  </div>
+
+</div>
